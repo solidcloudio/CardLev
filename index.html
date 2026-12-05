@@ -57,7 +57,7 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .finity { font-family: var(--display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 .finity b { font-weight: 800; background: linear-gradient(90deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* Hero: the copy and the photo sit on a floating slab above a white-edged base line */
+/* Hero: the copy and the spinning clip sit above a white-edged base line */
 .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: end; padding: 28px 0 0; }
 .hero h1 {
   font-family: var(--display); font-weight: 800; text-transform: uppercase;
@@ -75,10 +75,11 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .btn.solid:hover { background: #fff; }
 .note { font-size: 14px; color: var(--ash); max-width: 36em; margin: -18px 0 34px; }
 .hero figure { margin: 0; position: relative; }
-.hero figure img { width: 100%; border-radius: 4px 4px 0 0; }
-.floaty { animation: hover 7s ease-in-out infinite; }
-@keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-@media (prefers-reduced-motion: reduce) { .floaty { animation: none; } html { scroll-behavior: auto; } }
+.hero figure video {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 40%;
+  border-radius: 4px 4px 0 0; background: #111;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* The gap and the base line under the hero */
 .gapline { height: 16px; }
@@ -162,8 +163,8 @@ footer p { margin: 0 0 8px; max-width: 62em; }
       </div>
       <p class="note">Bambu Studio project for the H2D, 0.4 mm nozzle. Slice it before printing. The lift is the Bambu Lab ZC008 kit.</p>
     </div>
-    <figure class="floaty">
-      <img src="images/hero.jpg" width="1600" height="2134" alt="A PSA Reshiram slab in a glowing clear insert, floating above the black CardLev base.">
+    <figure>
+      <video src="images/spin.mp4" poster="images/hero-spin.jpg" width="540" height="960" autoplay muted loop playsinline preload="auto" aria-label="A PSA slab spinning above the glowing CardLev base, turning from the front to the back."></video>
     </figure>
   </div>
   <div class="gapline" aria-hidden="true"></div>
