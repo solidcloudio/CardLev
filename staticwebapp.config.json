@@ -12,6 +12,7 @@
     "Permissions-Policy": "camera=(), geolocation=(), microphone=()"
   },
   "mimeTypes": {
-    ".mp4": "video/mp4"
+    ".mp4": "video/mp4",
+    ".3mf": "model/3mf"
   }
 }

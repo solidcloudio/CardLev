@@ -57,8 +57,8 @@ Levitation requires continuous power. A power loss, impact or overload can make 
 
 ## Upload order
 
-1. Upload the final 3MF/STL model files.
-2. Upload the tested Bambu Studio print profile with per-plate settings.
+1. Upload `models/CardLev-H2D-111726.3mf`. It is a Bambu Studio project for the H2D, 0.4 mm nozzle, with seven plates and no sliced toolpaths.
+2. Slice it in Bambu Studio, then upload that tested print profile with the per-plate settings.
 3. Set ZC008 as the Maker's Supply bill-of-materials item.
 4. Use `images/hero.jpg` as the cover.
 5. Add `images/gap.jpg`, `images/angle.jpg`, `images/back.jpg` and `images/spin-poster.jpg` to the gallery.
@@ -77,6 +77,6 @@ Levitation requires continuous power. A power loss, impact or overload can make 
 
 ## Remaining hard blockers
 
-- Final model files and tested print profile are not available in this repository.
+- `models/CardLev-H2D-111726.3mf` is in the repository. It still needs to be sliced, then uploaded to MakerWorld.
 - A signed-in MakerWorld session must pass the site's human-verification screen.
 - `cardlev.com` currently resolves to GoDaddy infrastructure; deploying this repository requires access to the domain's hosting or DNS settings.

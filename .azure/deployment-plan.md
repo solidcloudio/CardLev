@@ -26,7 +26,7 @@ Status: Validated
 - Production branch: `main`
 - Application build: none
 - Validation: check all rendered local asset references and parse `staticwebapp.config.json`
-- Artifact: publish `drop/site` as the deployable directory
+- Artifact: publish `drop/site` as the deployable directory, including `models/CardLev-H2D-111726.3mf`
 - Portable package: publish `drop/cardlev-site.zip` and its SHA-256 checksum
 - Release: user-managed Azure DevOps Release pipeline using `AzureStaticWebApp@0`
 - Secret: Static Web Apps deployment token stored only as a secret Release variable

@@ -59,6 +59,10 @@ h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; f
 
 h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 4.6vw, 46px); line-height: 1; margin: 70px 0 8px; }
 .sub { color: var(--ash); max-width: 40em; margin: 0 0 26px; }
+.file { display: inline-block; margin: 0 0 22px; padding: 12px 18px; border: 1px solid var(--bone); border-radius: 3px; font-weight: 600; text-decoration: none; }
+.file:hover { background: var(--bone); color: #111; }
+.plates { margin: 0 0 8px; }
+.plates img { width: 100%; border-radius: 4px; background: #d5d5d5; }
 
 .need { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .card { background: var(--shell); border-radius: 4px; padding: 22px 24px 10px; }
@@ -153,21 +157,42 @@ footer p { margin: 0 0 8px; max-width: 62em; }
       <h3>Hardware</h3>
       <ul>
         <li><b>Bambu Lab Magnetic Levitation DIY Kit (ZC008).</b> <span>Use the supplied base, magnetic float and 12 V adapter.</span></li>
-        <li><b>One PSA graded card.</b> <span>Other slab formats require a matching insert.</span></li>
+        <li><b>One PSA or CGC graded card.</b> <span>The project includes an insert for each.</span></li>
       </ul>
     </div>
     <div class="card">
       <h3>Printed parts</h3>
       <ul>
-        <li><b>Base shell and floating cradle.</b> <span>Print from the supplied MakerWorld profile.</span></li>
-        <li><b>PSA insert.</b> <span>Clear or translucent filament carries the kit's light into the slab.</span></li>
-        <li><b>Balance plugs.</b> <span>Use matching plugs first; swap them only when trimming the balance.</span></li>
+        <li><b>Base shell, lid, and floating cradle.</b> <span>Plates 2, 3, 4, 6, and 7 in the H2D project.</span></li>
+        <li><b>PSA or CGC insert.</b> <span>Clear or translucent filament carries the kit's light into the slab.</span></li>
+        <li><b>Balance plugs.</b> <span>Plate 1 prints full, capped, and hollow plugs. Start with six that match.</span></li>
       </ul>
     </div>
   </div>
 
+  <h2 id="print">Print file</h2>
+  <p class="sub">The project is arranged for a Bambu Lab H2D with a 0.4 mm nozzle and 0.20 mm layers. It has the models and plate settings, and it still needs to be sliced before the printer will run it.</p>
+  <a class="file" href="models/CardLev-H2D-111726.3mf" download>Download CardLev-H2D-111726.3mf</a>
+  <figure class="plates">
+    <img src="images/plates.jpg" width="1600" height="1308" alt="Seven Bambu Studio plates labeled Weight Plugs, CardLev Puck, Lid Option 1, Lid Option 2, PSA-CGC Card Insert, MagBase, and Misc Pucks.">
+  </figure>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Plate</th><th>Name</th><th>On the bed</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>Weight plugs</td><td>Six full, six capped, and six hollow plugs, plus one puck lid.</td></tr>
+        <tr><td>02</td><td>CardLev puck</td><td>One floating cradle.</td></tr>
+        <tr><td>03</td><td>Lid option 1</td><td>Vented designer lid for the base.</td></tr>
+        <tr><td>04</td><td>Lid option 2</td><td>Alternate base lid.</td></tr>
+        <tr><td>05</td><td>PSA–CGC insert</td><td>Two PSA inserts and two CGC inserts.</td></tr>
+        <tr><td>06</td><td>Mag base</td><td>Two base shells.</td></tr>
+        <tr><td>07</td><td>Misc pucks</td><td>Two extra cradles.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <h2 id="assemble">Assemble</h2>
-  <p class="sub">Follow the per-plate material and support settings in the MakerWorld print profile. Let every part cool before checking its fit.</p>
+  <p class="sub">Use the plate settings saved in the project. Let every part cool before checking its fit.</p>
   <ol class="steps">
     <li class="step">
       <div class="txt">

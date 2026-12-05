@@ -36,6 +36,7 @@ steps:
         docs.html
         staticwebapp.config.json
         images/**
+        models/**
       TargetFolder: '$(siteArtifactDirectory)'
       CleanTargetFolder: true
       OverWrite: true
@@ -57,6 +58,7 @@ steps:
       test -f site/docs.html
       test -f site/staticwebapp.config.json
       test -f site/images/spin.mp4
+      test -f site/models/CardLev-H2D-111726.3mf
     displayName: Verify package
 
   - task: PublishBuildArtifacts@1
