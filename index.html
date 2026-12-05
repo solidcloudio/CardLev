@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CardLev</title>
+<title>CardLev — Levitating Graded Card Display</title>
 <meta name="description" content="CardLev is a free 3D-printable display that levitates and spins a graded card over a Bambu Lab magnetic levitation kit. Part of CardFinity.">
+<link rel="canonical" href="https://cardlev.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CardLev — Levitating Graded Card Display">
+<meta property="og:description" content="A printable display that floats, lights and spins a graded trading card with the Bambu Lab ZC008 magnetic levitation kit.">
+<meta property="og:url" content="https://cardlev.com/">
+<meta property="og:image" content="https://cardlev.com/images/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -122,7 +130,8 @@ footer p { margin: 0 0 8px; max-width: 62em; }
   .how .wide { grid-column: auto; flex-direction: column; }
   .how .wide img { width: 100%; aspect-ratio: 4 / 5; object-position: 50% 60%; }
   .how .wide .txt { padding: 20px 22px 24px; }
-  .top nav { display: none; }
+  .top nav { display: flex; }
+  .top nav a:not(:last-child) { display: none; }
   .logo img { height: 42px; }
   section { padding-top: 60px; }
 }
@@ -140,19 +149,17 @@ footer p { margin: 0 0 8px; max-width: 62em; }
     </nav>
   </header>
 </div>
-<div class="wrap">
+<main class="wrap">
 
   <div class="hero">
     <div>
       <h1>Your best slab, <em>off the ground.</em></h1>
       <p class="lede">CardLev is a free 3D-printable display that floats a graded card in mid-air and lets it spin, lit from underneath. You print the parts. A Bambu Lab magnetic levitation kit does the lifting.</p>
       <div class="cta">
-        <!-- MODEL LINK: when the model is published, change this href to the model URL
-             and the label to "Get the free model on MakerWorld", then delete the note below. -->
-        <a class="btn solid" href="https://makerworld.com/en/@finitylabs">Follow FINITY Labs on MakerWorld</a>
-        <a class="btn" href="https://makerworld.com/en/crowdfunding/375-cardfinity-nfc-trading-card-vaults-tracker-app">See the CardFinity campaign</a>
+        <a class="btn solid" href="https://makerworld.com/en/@finitylabs">Follow CardLev on MakerWorld</a>
+        <a class="btn" href="https://makerworld.com/en/contests/172">View the Magnetic Levitation Challenge</a>
       </div>
-      <p class="note">The model will be a free download from FINITY Labs on MakerWorld. It is not posted yet. Follow to see it when it lands.</p>
+      <p class="note">Free model and print profile by FINITY Labs. The project uses the Bambu Lab Magnetic Levitation DIY Kit (ZC008).</p>
     </div>
     <figure class="floaty">
       <img src="images/hero.jpg" width="900" height="1517" alt="A PSA graded card standing upright in a glowing clear insert on a black hexagonal cradle, floating above a black base with a white edge line.">
@@ -199,7 +206,7 @@ footer p { margin: 0 0 8px; max-width: 62em; }
         <h3>What you need</h3>
         <ul>
           <li><b>Bambu Lab Magnetic Levitation DIY Kit, ZC008.</b> <span>Base, float and 12 V power adapter.</span></li>
-          <li><b>A 3D printer</b> <span>and the free CardLev model from FINITY Labs on MakerWorld.</span></li>
+          <li><b>A 3D printer</b> <span>and the free CardLev model and print profile from FINITY Labs on MakerWorld.</span></li>
           <li><b>Filament.</b> <span>Black for the body, clear or translucent for the insert.</span></li>
           <li><b>A graded card.</b> <span>PSA today.</span></li>
         </ul>
@@ -207,7 +214,7 @@ footer p { margin: 0 0 8px; max-width: 62em; }
       <div class="list limits" id="limits">
         <h3>Know the limits</h3>
         <ul>
-          <li><b>Weight.</b> <span>Bambu lists about 200 g as the most the float can carry. An earlier prototype weighed 220 g with its PSA slab and the float included.</span></li>
+          <li><b>Weight.</b> <span>Bambu lists 200 g as the kit's maximum load. Weigh the complete floating assembly, including the slab, before use.</span></li>
           <li><b>Power.</b> <span>Levitation holds until the base is unplugged or the cradle is knocked. If that happens, the cradle comes down.</span></li>
           <li><b>Heat.</b> <span>The base needs airflow. Keep its vents clear.</span></li>
           <li><b>Metal.</b> <span>Keep magnets and magnetic metal away from the base and float.</span></li>
@@ -235,6 +242,6 @@ footer p { margin: 0 0 8px; max-width: 62em; }
     <p>CardLev is not affiliated with or endorsed by PSA, Bambu Lab, or The Pokémon Company. Names are used only to describe compatibility. The card shown is from the maker's own collection.</p>
     <p>© 2026 FINITY Labs</p>
   </footer>
-</div>
+</main>
 </body>
 </html>
