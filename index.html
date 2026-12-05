@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardLev</title>
+<meta name="description" content="CardLev is a free 3D-printable display that levitates and spins a graded card over a Bambu Lab magnetic levitation kit. Part of CardFinity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: every block is a slab over a base line, with a visible gap between them. */
+  --bench: #0d0e10;      /* page background, the black bench mat */
+  --shell: #17191c;      /* panels, the printed black body */
+  --seam: #2a2d32;       /* hairlines */
+  --bone: #f1ede4;       /* primary text, the lit insert */
+  --ash: #a7a49c;        /* secondary text */
+  --lamp: #ffc66e;       /* the LED under the slab: the one accent */
+  --brand-a: #3aa0ff;    /* CardFinity wordmark only */
+  --brand-b: #8b5cf6;
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bench);
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--bone); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+.band { border-bottom: 1px solid var(--seam); }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; }
+.logo { display: block; line-height: 0; }
+.logo img { height: 60px; width: auto; }
+.top nav { display: flex; gap: 22px; font-size: 15px; font-weight: 500; }
+.top nav a { color: var(--ash); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--bone); }
+.finity { font-family: var(--display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.finity b { font-weight: 800; background: linear-gradient(90deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Hero: the copy and the photo sit on a floating slab above a white-edged base line */
+.hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: end; padding: 28px 0 0; }
+.hero h1 {
+  font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(54px, 9.2vw, 124px); line-height: 0.9; letter-spacing: 0.005em;
+  margin: 0 0 22px; text-wrap: balance;
+}
+.hero h1 em { font-style: normal; color: var(--lamp); }
+.lede { font-size: 19px; max-width: 34em; color: var(--bone); margin: 0 0 26px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 34px; }
+.btn {
+  display: inline-block; padding: 13px 20px; border-radius: 3px; font-weight: 600; font-size: 16px;
+  text-decoration: none; border: 1px solid var(--bone);
+}
+.btn.solid { background: var(--bone); color: #111; }
+.btn.solid:hover { background: #fff; }
+.note { font-size: 14px; color: var(--ash); max-width: 36em; margin: -18px 0 34px; }
+.hero figure { margin: 0; position: relative; }
+.hero figure img { width: 100%; border-radius: 4px 4px 0 0; }
+.floaty { animation: hover 7s ease-in-out infinite; }
+@keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .floaty { animation: none; } html { scroll-behavior: auto; } }
+
+/* The gap and the base line under the hero */
+.gapline { height: 16px; }
+.baseline { border-top: 2px solid var(--bone); background: var(--shell); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); }
+.facts div { padding: 20px 20px 22px; border-left: 1px solid var(--seam); }
+.facts div:first-child { border-left: 0; padding-left: 0; }
+.facts dt { font-size: 13px; color: var(--ash); letter-spacing: 0.04em; text-transform: uppercase; }
+.facts dd { margin: 4px 0 0; font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.facts dd span { display: block; font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--ash); line-height: 1.4; margin-top: 4px; }
+
+section { padding: 84px 0 0; }
+h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 5vw, 56px); line-height: 0.95; margin: 0 0 14px; text-wrap: balance; }
+.sub { color: var(--ash); max-width: 38em; margin: 0 0 34px; }
+
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.how article { background: var(--shell); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+.how img, .how video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.how .txt { padding: 20px 22px 24px; }
+.how h3, .list h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 26px; letter-spacing: 0.02em; margin: 0 0 6px; }
+.how p { margin: 0; color: var(--ash); font-size: 16px; }
+.how .wide { grid-column: 1 / -1; flex-direction: row; }
+.how .wide img { width: 36%; aspect-ratio: 5 / 4; object-position: 50% 78%; }
+.how .wide .txt { max-width: 34em; padding: 28px 34px; }
+.how .wide .txt { align-self: center; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.list { background: var(--shell); border-radius: 4px; padding: 26px 26px 12px; }
+.list ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.list li { padding: 13px 0; border-top: 1px solid var(--seam); font-size: 16px; }
+.list li b { font-weight: 600; }
+.list li span { color: var(--ash); }
+.limits h3 { color: var(--lamp); }
+
+.family { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: center; background: var(--shell); border-top: 2px solid var(--bone); padding: 34px 30px; border-radius: 0 0 4px 4px; }
+.family p { margin: 0 0 18px; color: var(--ash); max-width: 36em; }
+.family .finity { font-size: clamp(40px, 6vw, 68px); line-height: 1; }
+.family .tag { font-size: 13px; letter-spacing: 0.14em; color: var(--ash); margin-top: 8px; }
+
+footer { padding: 54px 0 60px; color: var(--ash); font-size: 14px; }
+footer p { margin: 0 0 8px; max-width: 62em; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 26px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div { border-left: 0; padding: 16px 12px 16px 0; border-top: 1px solid var(--seam); }
+  .facts div:nth-child(-n+2) { border-top: 0; }
+  .how, .cols, .family { grid-template-columns: 1fr; }
+  .how .wide { grid-column: auto; flex-direction: column; }
+  .how .wide img { width: 100%; aspect-ratio: 4 / 5; object-position: 50% 60%; }
+  .how .wide .txt { padding: 20px 22px 24px; }
+  .top nav { display: none; }
+  .logo img { height: 42px; }
+  section { padding-top: 60px; }
+}
+</style>
+</head>
+<body>
+<div class="band">
+  <header class="top wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" width="614" height="184" alt="CardLev.com"></a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#need">What you need</a>
+      <a href="#limits">Limits</a>
+      <a href="docs.html">Build guide</a>
+    </nav>
+  </header>
+</div>
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <h1>Your best slab, <em>off the ground.</em></h1>
+      <p class="lede">CardLev is a free 3D-printable display that floats a graded card in mid-air and lets it spin, lit from underneath. You print the parts. A Bambu Lab magnetic levitation kit does the lifting.</p>
+      <div class="cta">
+        <!-- MODEL LINK: when the model is published, change this href to the model URL
+             and the label to "Get the free model on MakerWorld", then delete the note below. -->
+        <a class="btn solid" href="https://makerworld.com/en/@finitylabs">Follow FINITY Labs on MakerWorld</a>
+        <a class="btn" href="https://makerworld.com/en/crowdfunding/375-cardfinity-nfc-trading-card-vaults-tracker-app">See the CardFinity campaign</a>
+      </div>
+      <p class="note">The model will be a free download from FINITY Labs on MakerWorld. It is not posted yet. Follow to see it when it lands.</p>
+    </div>
+    <figure class="floaty">
+      <img src="images/hero.jpg" width="900" height="1517" alt="A PSA graded card standing upright in a glowing clear insert on a black hexagonal cradle, floating above a black base with a white edge line.">
+    </figure>
+  </div>
+  <div class="gapline" aria-hidden="true"></div>
+
+  <div class="baseline">
+    <dl class="facts wrap" style="margin:0 auto">
+      <div><dt>Lift</dt><dd>ZC008<span>Bambu Lab Magnetic Levitation DIY Kit</span></dd></div>
+      <div><dt>Fits</dt><dd>PSA slab<span>The holder is a separate insert, so other cases can follow</span></dd></div>
+      <div><dt>Light</dt><dd>Built in<span>The kit's own LED, switched by touch on the base</span></dd></div>
+      <div><dt>Balance</dt><dd>6 chambers<span>Printed plugs underneath. No metal weights</span></dd></div>
+    </dl>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Printed parts around one kit: a shell for the base, a floating cradle, and an insert that holds the card.</p>
+    <div class="how">
+      <article>
+        <video src="images/spin.mp4" poster="images/spin-poster.jpg" width="540" height="960" autoplay muted loop playsinline aria-label="The card spinning above the base, showing front and back."></video>
+        <div class="txt"><h3>It spins</h3><p>Nothing touches the cradle, so a light push keeps the card turning and shows both faces.</p></div>
+      </article>
+      <article>
+        <img src="images/gap.jpg" width="900" height="1125" alt="Side view at bench level: clear air between the tapered black cradle and the vented base.">
+        <div class="txt"><h3>It floats</h3><p>The cradle tapers down and the base has a white edge, so the gap reads from across the room.</p></div>
+      </article>
+      <article>
+        <img src="images/back.jpg" width="900" height="1550" alt="Back of the slab lit from below through the clear insert.">
+        <div class="txt"><h3>It glows</h3><p>Light from the kit's LED comes up through the clear insert into the edges of the case.</p></div>
+      </article>
+      <article class="wide">
+        <img src="images/angle.jpg" width="900" height="1500" alt="Three-quarter view of the hexagonal cradle with the clear drop-in insert holding the slab.">
+        <div class="txt"><h3>It trims level</h3><p>Six chambers sit under the cradle. If the card leans as it turns, swap a light printed plug for a solid one on the high side until it runs flat. The slab holder drops into the top, so a different case only needs a different insert.</p></div>
+      </article>
+    </div>
+    <p style="margin:26px 0 0"><a class="btn" href="docs.html">Read the build guide</a></p>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div class="list" id="need">
+        <h3>What you need</h3>
+        <ul>
+          <li><b>Bambu Lab Magnetic Levitation DIY Kit, ZC008.</b> <span>Base, float and 12 V power adapter.</span></li>
+          <li><b>A 3D printer</b> <span>and the free CardLev model from FINITY Labs on MakerWorld.</span></li>
+          <li><b>Filament.</b> <span>Black for the body, clear or translucent for the insert.</span></li>
+          <li><b>A graded card.</b> <span>PSA today.</span></li>
+        </ul>
+      </div>
+      <div class="list limits" id="limits">
+        <h3>Know the limits</h3>
+        <ul>
+          <li><b>Weight.</b> <span>Bambu lists about 200 g as the most the float can carry. An earlier prototype weighed 220 g with its PSA slab and the float included.</span></li>
+          <li><b>Power.</b> <span>Levitation holds until the base is unplugged or the cradle is knocked. If that happens, the cradle comes down.</span></li>
+          <li><b>Heat.</b> <span>The base needs airflow. Keep its vents clear.</span></li>
+          <li><b>Metal.</b> <span>Keep magnets and magnetic metal away from the base and float.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="family">
+      <div>
+        <p>CardLev is part of CardFinity by FINITY Labs: 3D-printable magnetic vaults for raw, toploaded and graded trading cards, with an NFC tag on each vault and a free app that shows what is inside when you tap it.</p>
+        <a class="btn solid" href="https://makerworld.com/en/crowdfunding/375-cardfinity-nfc-trading-card-vaults-tracker-app">See the CardFinity campaign</a>
+      </div>
+      <div>
+        <div class="finity">Card<b>Finity</b></div>
+        <div class="tag">TRACK. ORGANIZE. PROTECT.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Photos and video show a working prototype. The released model may differ.</p>
+    <p>Questions: <a href="mailto:info@cardfinity.app">info@cardfinity.app</a> · <a href="https://cardfinity.app">cardfinity.app</a></p>
+    <p>CardLev is not affiliated with or endorsed by PSA, Bambu Lab, or The Pokémon Company. Names are used only to describe compatibility. The card shown is from the maker's own collection.</p>
+    <p>© 2026 FINITY Labs</p>
+  </footer>
+</div>
+</body>
+</html>

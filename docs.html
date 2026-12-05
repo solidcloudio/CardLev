@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardLev Build Guide</title>
+<meta name="description" content="How to print, assemble, float and balance CardLev, the levitating graded card display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: one reading column of numbered steps, each with its photo slot beside it. */
+  --bench: #0d0e10;
+  --shell: #17191c;
+  --seam: #2a2d32;
+  --bone: #f1ede4;
+  --ash: #a7a49c;
+  --lamp: #ffc66e;
+  --brand-a: #3aa0ff;
+  --brand-b: #8b5cf6;
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bench); color: var(--bone); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--bone); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82em; color: var(--ash); word-break: break-all; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+.band { border-bottom: 1px solid var(--seam); }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; }
+.logo { display: block; line-height: 0; }
+.logo img { height: 60px; width: auto; }
+.top nav { display: flex; gap: 22px; font-size: 15px; font-weight: 500; }
+.top nav a { color: var(--ash); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--bone); }
+
+h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(46px, 8vw, 88px); line-height: 0.92; margin: 44px 0 14px; }
+.lede { font-size: 19px; max-width: 36em; margin: 0 0 22px; }
+.draft { border-left: 3px solid var(--lamp); background: var(--shell); padding: 12px 16px; font-size: 15px; color: var(--ash); max-width: 46em; margin: 0 0 30px; }
+.draft b { color: var(--lamp); font-weight: 600; }
+
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 2px solid var(--bone); background: var(--shell); }
+.facts div { padding: 16px 18px 18px; border-left: 1px solid var(--seam); }
+.facts div:first-child { border-left: 0; }
+.facts dt { font-size: 13px; color: var(--ash); letter-spacing: 0.04em; text-transform: uppercase; }
+.facts dd { margin: 4px 0 0; font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.1; }
+
+.toc { margin: 34px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; font-size: 15px; }
+.toc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--seam); border-radius: 3px; text-decoration: none; color: var(--ash); }
+.toc a:hover { color: var(--bone); border-color: var(--ash); }
+
+h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 4.6vw, 46px); line-height: 1; margin: 70px 0 8px; }
+.sub { color: var(--ash); max-width: 40em; margin: 0 0 26px; }
+
+.need { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card { background: var(--shell); border-radius: 4px; padding: 22px 24px 10px; }
+.card h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 24px; letter-spacing: 0.02em; margin: 0 0 6px; }
+.card ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.card li { padding: 11px 0; border-top: 1px solid var(--seam); font-size: 16px; }
+.card li span { color: var(--ash); }
+
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tablewrap { overflow-x: auto; background: var(--shell); border-radius: 4px; padding: 6px 22px 10px; }
+th, td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--seam); vertical-align: top; }
+th { font-size: 13px; color: var(--ash); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 20px; }
+.step { counter-increment: step; background: var(--shell); border-radius: 4px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0; overflow: hidden; }
+.step .txt { padding: 24px 26px 22px; }
+.step h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1.05; letter-spacing: 0.02em; margin: 0 0 10px; }
+.step h3::before { content: counter(step, decimal-leading-zero); color: var(--lamp); margin-right: 12px; font-variant-numeric: tabular-nums; }
+.step p { margin: 0 0 10px; }
+.step ul { margin: 0 0 10px; padding-left: 20px; }
+.step li { margin-bottom: 4px; }
+.tip { color: var(--ash); font-size: 15.5px; }
+.tip b { color: var(--bone); font-weight: 600; }
+.open { font-size: 15px; color: var(--ash); border: 1px dashed #6b5a34; border-radius: 3px; padding: 8px 12px; }
+.open b { color: var(--lamp); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; margin-right: 8px; }
+
+/* Photo and video slots. A slot shows its brief until the file it names exists. */
+.shot { margin: 0; background: #101114; min-height: 100%; display: flex; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.shot figcaption { display: none; }
+.shot.missing { align-items: center; justify-content: center; min-height: 230px; border-left: 1px dashed var(--seam); background: repeating-linear-gradient(135deg, #101114 0 14px, #131519 14px 28px); }
+.shot.missing img { display: none; }
+.shot.missing figcaption { display: block; padding: 20px 22px; font-size: 14.5px; color: var(--ash); max-width: 30em; }
+.shot.missing figcaption b { display: block; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 18px; letter-spacing: 0.06em; color: var(--bone); margin-bottom: 4px; }
+.shot.wide { border-radius: 4px; margin-bottom: 20px; }
+.shot.wide.missing { border: 1px dashed var(--seam); min-height: 300px; }
+
+dl.fix { margin: 0; display: grid; gap: 12px; }
+dl.fix div { background: var(--shell); border-radius: 4px; padding: 18px 22px; }
+dl.fix dt { font-weight: 600; }
+dl.fix dd { margin: 4px 0 0; color: var(--ash); }
+
+footer { padding: 60px 0 60px; color: var(--ash); font-size: 14px; }
+footer p { margin: 0 0 8px; max-width: 62em; }
+
+@media (max-width: 780px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(3) { border-left: 0; }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--seam); }
+  .need, .step { grid-template-columns: 1fr; }
+  .logo img { height: 42px; }
+  .shot.missing { border-left: 0; border-top: 1px dashed var(--seam); min-height: 180px; }
+  h2 { margin-top: 54px; }
+}
+</style>
+</head>
+<body>
+<div class="band">
+  <header class="top wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" width="614" height="184" alt="CardLev.com"></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="docs.html" aria-current="page">Build guide</a>
+    </nav>
+  </header>
+</div>
+<div class="wrap">
+
+  <h1>Build guide</h1>
+  <p class="lede">Print the parts, fit the Bambu Lab levitation kit, float the cradle, and trim it until your card spins level.</p>
+  <p class="draft"><b>Draft.</b> This page is an outline. Striped boxes are photos and clips still to be shot. Anything tagged To confirm is a placeholder, not an instruction.</p>
+
+  <dl class="facts">
+    <div><dt>Kit</dt><dd>ZC008</dd></div>
+    <div><dt>Card</dt><dd>PSA slab</dd></div>
+    <div><dt>Print time</dt><dd>To confirm</dd></div>
+    <div><dt>Tools</dt><dd>To confirm</dd></div>
+  </dl>
+
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#need">What you need</a></li>
+    <li><a href="#parts">Parts</a></li>
+    <li><a href="#print">Print</a></li>
+    <li><a href="#assemble">Assemble</a></li>
+    <li><a href="#float">Float it</a></li>
+    <li><a href="#balance">Balance</a></li>
+    <li><a href="#fix">Troubleshooting</a></li>
+    <li><a href="#limits">Limits</a></li>
+  </ul>
+
+  <!-- VIDEO SLOT: full build, start to finish. To use a file, replace this figure with
+       <video src="images/build/00-build-overview.mp4" poster="images/build/00-build-overview.jpg" controls playsinline></video> -->
+  <h2 id="overview">The whole build</h2>
+  <p class="sub">Watch it once before you start.</p>
+  <figure class="shot wide missing">
+    <figcaption><b>Video 00</b>Full build in one take: parts on the bench, kit in, cradle floating, card spinning. Two to three minutes. <code>images/build/00-build-overview.mp4</code></figcaption>
+  </figure>
+
+  <h2 id="need">What you need</h2>
+  <div class="need">
+    <div class="card">
+      <h3>To buy</h3>
+      <ul>
+        <li><b>Bambu Lab Magnetic Levitation DIY Kit, ZC008.</b> <span>Base, float and 12 V power adapter. It is in the model's Bill of Materials on MakerWorld.</span></li>
+        <li><b>Filament.</b> <span>Black for the body, clear or translucent for the insert.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>To have</h3>
+      <ul>
+        <li><b>A 3D printer.</b> <span>Bed size and printer notes to confirm.</span></li>
+        <li><b>The free CardLev model</b> <span>from <a href="https://makerworld.com/en/@finitylabs">FINITY Labs on MakerWorld</a>.</span></li>
+        <li><b>A PSA graded card.</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="parts">Parts</h2>
+  <p class="sub">Everything you print, and what it does.</p>
+  <figure class="shot wide">
+    <img src="images/build/01-parts.jpg" alt="All printed parts and the levitation kit laid out on the bench.">
+    <figcaption><b>Photo 01</b>Every printed part plus the kit, laid out and labeled, shot from above on a plain surface. <code>images/build/01-parts.jpg</code></figcaption>
+  </figure>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Part</th><th>Qty</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Base shell</td><td>1</td><td>Houses the kit base. White edge line marks the gap.</td></tr>
+        <tr><td>Cradle</td><td>1</td><td>The floating part. Holds the kit float underneath and the insert on top.</td></tr>
+        <tr><td>PSA insert</td><td>1</td><td>Clear. Holds the slab upright and carries the light into it.</td></tr>
+        <tr><td>Balance plugs</td><td>6</td><td>Fit the chambers under the cradle. Light and solid versions for trimming.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="open" style="margin-top:14px"><b>To confirm</b>Final part names and counts, plug weights in grams, and whether a placement tool is included.</p>
+
+  <h2 id="print">Print</h2>
+  <ol class="steps">
+    <li class="step">
+      <div class="txt">
+        <h3>Get the model</h3>
+        <p>Download CardLev from FINITY Labs on MakerWorld and open the print profile in Bambu Studio.</p>
+        <p class="open"><b>To confirm</b>Model link, profile name, number of plates.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/build/02-plates.jpg" alt="The CardLev print profile open in Bambu Studio showing the plates.">
+        <figcaption><b>Photo 02</b>Bambu Studio screenshot with the plates visible. <code>images/build/02-plates.jpg</code></figcaption>
+      </figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Print the body</h3>
+        <p>Print the base shell, cradle and plugs in black.</p>
+        <p class="open"><b>To confirm</b>Material, layer height, walls, infill, supports, orientation of the cradle, print time and grams.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/build/03-body-print.jpg" alt="The cradle and base shell fresh off the print bed.">
+        <figcaption><b>Photo 03</b>Cradle and base shell on the plate, straight off the printer. <code>images/build/03-body-print.jpg</code></figcaption>
+      </figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Print the insert</h3>
+        <p>Print the PSA insert in clear or translucent filament. This part carries the light, so its finish matters more than its speed.</p>
+        <p class="open"><b>To confirm</b>Filament used, and the settings that gave the cleanest glow.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/build/04-insert.jpg" alt="The clear PSA insert held up to the light.">
+        <figcaption><b>Photo 04</b>The clear insert held against a light so the finish shows. <code>images/build/04-insert.jpg</code></figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <h2 id="assemble">Assemble</h2>
+  <ol class="steps" style="counter-reset: step 3">
+    <li class="step">
+      <div class="txt">
+        <h3>Fit the kit base</h3>
+        <p>Set the kit base into the base shell and route the power cable out.</p>
+        <ul>
+          <li>The metal heat-sink plates on the kit base run hot. Printed parts should not rest on them.</li>
+          <li>Leave the vents open.</li>
+          <li>If you add fasteners, use non-magnetic ones only, such as nylon or 316 stainless.</li>
+        </ul>
+        <p class="open"><b>To confirm</b>How the base is held in the shell, and which way it faces.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/build/05-kit-base.jpg" alt="The kit base seated in the printed base shell.">
+        <figcaption><b>Photo 05</b>Kit base going into the shell, cable side visible. <code>images/build/05-kit-base.jpg</code></figcaption>
+      </figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Seat the float</h3>
+        <p>Turn the cradle over and press the kit float into the round pocket underneath, with its light facing the opening in the cradle.</p>
+        <p class="open"><b>To confirm</b>Fit (press or loose), orientation, glue or no glue.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/build/06-float.jpg" alt="Underside of the cradle with the float pocket and six chambers.">
+        <figcaption><b>Photo 06</b>Underside of the cradle: float pocket in the middle, six chambers around it. <code>images/build/06-float.jpg</code></figcaption>
+      </figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Fit the plugs</h3>
+        <p>Put a plug in each of the six chambers. Start with six matching plugs so the cradle begins balanced.</p>
+        <p class="open"><b>To confirm</b>Screw-in or press-fit, and which plug to start with.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/build/07-plugs.jpg" alt="A plug going into one of the six chambers under the cradle.">
+        <figcaption><b>Photo 07</b>A plug going into a chamber, light and solid plugs side by side. <code>images/build/07-plugs.jpg</code></figcaption>
+      </figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Add the insert</h3>
+        <p>Turn the cradle upright and drop the clear insert into the top. Leave the card out for now.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/build/08-insert-in.jpg" alt="The clear insert dropping into the top of the cradle.">
+        <figcaption><b>Photo 08</b>Insert going into the cradle from above. <code>images/build/08-insert-in.jpg</code></figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <h2 id="float">Float it</h2>
+  <ol class="steps" style="counter-reset: step 7">
+    <li class="step">
+      <div class="txt">
+        <h3>Catch the field</h3>
+        <p>Plug in the base on a flat, level surface. Hold the cradle level and lower it straight down over the center of the base until you feel it hold, then let go gently.</p>
+        <p class="tip"><b>Practice first.</b> It usually takes a few tries. Do them without the card in.</p>
+        <p class="open"><b>To confirm</b>Placement tool or by hand, and the height where it catches.</p>
+      </div>
+      <figure class="shot missing">
+        <figcaption><b>Video 09</b>Hands lowering the cradle onto the field and letting go. Side angle, ten seconds. <code>images/build/09-catch.mp4</code></figcaption>
+      </figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Add the card and the light</h3>
+        <p>Slide the slab into the insert. Touch the switch on the base to turn on the light and change its mode.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/build/10-card-in.jpg" alt="A PSA slab sliding into the insert on the floating cradle, light on.">
+        <figcaption><b>Photo 10</b>Slab going into the insert with the light on. <code>images/build/10-card-in.jpg</code></figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <h2 id="balance">Balance</h2>
+  <p class="sub">A slab is tall, so a small imbalance shows as a wobble. The plugs fix it.</p>
+  <ol class="steps" style="counter-reset: step 9">
+    <li class="step">
+      <div class="txt">
+        <h3>Read the lean</h3>
+        <p>Give the cradle a slow spin and watch the cradle, not the card.</p>
+        <ul>
+          <li>If the low side travels around with the card, the cradle is out of balance. Go to the next step.</li>
+          <li>If the low side stays pointed at the same spot in the room, the base is not level or the cradle is off center. Fix that first. Plugs will not help.</li>
+        </ul>
+      </div>
+      <figure class="shot missing">
+        <figcaption><b>Video 11</b>Slow spin with a visible wobble, shot at bench level. <code>images/build/11-lean.mp4</code></figcaption>
+      </figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Trim it</h3>
+        <p>Lift the cradle off. Swap the plug nearest the high side for a solid one, then float it and spin again.</p>
+        <ul>
+          <li>Change one position at a time.</li>
+          <li>If the lean points between two chambers, change both.</li>
+          <li>Stop when it runs flat.</li>
+        </ul>
+      </div>
+      <figure class="shot missing">
+        <figcaption><b>Video 12</b>The same spin after trimming, running flat. <code>images/build/12-level.mp4</code></figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <h2 id="fix">Troubleshooting</h2>
+  <dl class="fix">
+    <div><dt>It will not catch, or it snaps to one side</dt><dd>Lower it more slowly and more centered. Check the base is level and powered.</dd></div>
+    <div><dt>It floats, then drops after a while</dt><dd>The base shuts levitation off when it overheats. Clear the vents and give it air.</dd></div>
+    <div><dt>It leans the same way no matter how the card turns</dt><dd>The base is not level, or the cradle is sitting off center.</dd></div>
+    <div><dt>It wobbles once per turn</dt><dd>It is out of balance. Trim it with the plugs.</dd></div>
+    <div><dt>The card leans in the slot</dt><dd>The slot is loose for your slab. <span class="open" style="display:inline-block;margin-top:6px"><b>To confirm</b>The fix once the insert fit is final.</span></dd></div>
+    <div><dt>No light</dt><dd>Touch the switch on the base. The light is in the kit float, so check the float is seated the right way up.</dd></div>
+  </dl>
+
+  <h2 id="limits">Limits</h2>
+  <dl class="fix">
+    <div><dt>Weight</dt><dd>Bambu lists about 200 g as the most the float can carry. <span class="open" style="display:inline-block;margin-top:6px"><b>To confirm</b>Final weight of cradle, insert, plugs and slab.</span></dd></div>
+    <div><dt>Power</dt><dd>Levitation holds until the base is unplugged or the cradle is knocked. Then the cradle comes down, so keep it somewhere a short drop is harmless.</dd></div>
+    <div><dt>Metal and magnets</dt><dd>Keep magnets and magnetic metal away from the base and float.</dd></div>
+    <div><dt>Slabs</dt><dd>Tested with PSA slabs only.</dd></div>
+  </dl>
+
+  <footer>
+    <p><a href="index.html">Back to CardLev</a> · Questions: <a href="mailto:info@cardfinity.app">info@cardfinity.app</a></p>
+    <p>CardLev is not affiliated with or endorsed by PSA or Bambu Lab. Names are used only to describe compatibility.</p>
+    <p>© 2026 FINITY Labs</p>
+  </footer>
+</div>
+<script>
+// A photo slot shows its brief until the file it names exists in images/build/.
+document.querySelectorAll('.shot img').forEach(function (img) {
+  function missing() { img.closest('.shot').classList.add('missing'); }
+  if (img.complete && img.naturalWidth === 0) missing();
+  else img.addEventListener('error', missing);
+});
+</script>
+</body>
+</html>
