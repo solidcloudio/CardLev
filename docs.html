@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CardLev Build Guide</title>
 <meta name="description" content="How to print, assemble, float and balance CardLev, the levitating graded card display.">
+<link rel="icon" href="images/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,7 +28,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bench); color: var(--bone); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; height: auto; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--bone); text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82em; color: var(--ash); word-break: break-all; }
@@ -104,6 +105,11 @@ dl.fix dd { margin: 4px 0 0; color: var(--ash); }
 
 footer { padding: 60px 0 60px; color: var(--ash); font-size: 14px; }
 footer p { margin: 0 0 8px; max-width: 62em; }
+.legacy { display: none !important; }
+.demo { width: 100%; max-height: 680px; object-fit: contain; background: #050506; border-radius: 4px; }
+.safety { border-left: 3px solid var(--lamp); background: var(--shell); padding: 18px 22px; border-radius: 0 4px 4px 0; }
+.safety h3 { margin: 0 0 6px; font-family: var(--display); font-size: 24px; text-transform: uppercase; }
+.safety p { margin: 0; color: var(--ash); }
 
 @media (max-width: 780px) {
   .facts { grid-template-columns: 1fr 1fr; }
@@ -126,7 +132,122 @@ footer p { margin: 0 0 8px; max-width: 62em; }
     </nav>
   </header>
 </div>
-<div class="wrap">
+<main class="wrap">
+  <h1>Build guide</h1>
+  <p class="lede">Print the parts, install the ZC008 kit, float the cradle, and trim the balance until your card spins level.</p>
+
+  <dl class="facts">
+    <div><dt>Kit</dt><dd>ZC008</dd></div>
+    <div><dt>Card</dt><dd>PSA slab</dd></div>
+    <div><dt>Adjustment</dt><dd>6 plugs</dd></div>
+    <div><dt>Load limit</dt><dd>200 g max</dd></div>
+  </dl>
+
+  <h2>The finished build</h2>
+  <p class="sub">CardLev uses the kit's magnetic float and built-in light. The printed cradle stays contact-free, so it can turn with a gentle push.</p>
+  <video class="demo" src="images/spin.mp4" poster="images/spin-poster.jpg" controls muted loop playsinline aria-label="A completed CardLev display spinning above its base."></video>
+
+  <h2 id="need">What you need</h2>
+  <div class="need">
+    <div class="card">
+      <h3>Hardware</h3>
+      <ul>
+        <li><b>Bambu Lab Magnetic Levitation DIY Kit (ZC008).</b> <span>Use the supplied base, magnetic float and 12 V adapter.</span></li>
+        <li><b>One PSA graded card.</b> <span>Other slab formats require a matching insert.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Printed parts</h3>
+      <ul>
+        <li><b>Base shell and floating cradle.</b> <span>Print from the supplied MakerWorld profile.</span></li>
+        <li><b>PSA insert.</b> <span>Clear or translucent filament carries the kit's light into the slab.</span></li>
+        <li><b>Balance plugs.</b> <span>Use matching plugs first; swap them only when trimming the balance.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="assemble">Assemble</h2>
+  <p class="sub">Follow the per-plate material and support settings in the MakerWorld print profile. Let every part cool before checking its fit.</p>
+  <ol class="steps">
+    <li class="step">
+      <div class="txt">
+        <h3>Prepare the parts</h3>
+        <p>Remove brim or support material and clear every vent and cable opening. Test the insert in the cradle and the kit base in the shell before powering the kit. The bench photo shows a PSA insert and a CGC insert.</p>
+      </div>
+      <figure class="shot"><img src="images/parts.jpg" alt="The CardLev base beside a CGC insert holding a Zapdos slab and a PSA insert holding a Reshiram slab."></figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Install the base</h3>
+        <p>With the adapter unplugged, seat the ZC008 base in the printed shell and route its cable through the opening. Keep the underside and all cooling vents unobstructed.</p>
+      </div>
+      <figure class="shot"><img src="images/kit-base.jpg" alt="The printed base shell opened beside its lid, with the levitation kit seated inside and cooling vents along the shell."></figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Build the cradle</h3>
+        <p>Seat the kit's magnetic float in the cradle with its light aimed through the center opening. Install six matching balance plugs, turn the cradle upright, and drop in the clear PSA insert.</p>
+      </div>
+      <figure class="shot"><img src="images/underside.jpg" alt="Underside of the black hexagonal cradle: six round balance chambers around a honeycomb center."></figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Check the load</h3>
+        <p>Fit the slab while the assembly is safely on the bench. Weigh the complete floating assembly—cradle, float, plugs, insert and card—and do not exceed the kit's 200 g load limit.</p>
+      </div>
+      <figure class="shot"><img src="images/loaded.jpg" alt="A lit PSA Reshiram slab standing in the clear insert on the CardLev base."></figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Catch the field</h3>
+        <p>Place the powered base on a flat, level surface. Hold the complete cradle level with both hands, center it over the base, and lower it slowly until the magnetic field supports it. Release gently.</p>
+        <p class="tip"><b>Practice without the card first.</b> Remove the cradle from the field before installing or adjusting any part.</p>
+      </div>
+      <figure class="shot"><img src="images/gap.jpg" alt="A clear air gap between the glowing floating cradle and the vented base."></figure>
+    </li>
+  </ol>
+
+  <h2 id="balance">Balance the spin</h2>
+  <p class="sub">A tall slab makes small weight differences visible. The six plug positions let you correct them without metal weights.</p>
+  <ol class="steps" style="counter-reset: step 5">
+    <li class="step">
+      <div class="txt">
+        <h3>Read the lean</h3>
+        <p>Give the cradle a light push and watch its low side. If the low side turns with the card, the floating assembly needs trimming. If it always points toward the same place in the room, level the base and recenter the cradle first.</p>
+      </div>
+      <figure class="shot"><img src="images/level.jpg" alt="Front view of the lit Reshiram slab floating level above the base."></figure>
+    </li>
+    <li class="step">
+      <div class="txt">
+        <h3>Trim one position</h3>
+        <p>Stop the spin, lift the cradle off, and unplug the base. Replace the plug nearest the high side with the heavier printed plug. The plug in the photo reads 4.75 g. Refloat and test again. Change one position at a time; if the high point sits between two chambers, adjust those two equally.</p>
+      </div>
+      <figure class="shot"><img src="images/plug.jpg" alt="A printed balance plug on a scale reading 4.75 grams."></figure>
+    </li>
+  </ol>
+
+  <h2 id="safety">Use it safely</h2>
+  <div class="safety">
+    <h3>Protect the card and the kit</h3>
+    <p>Levitation requires continuous power. A power loss, impact or overload can make the cradle fall. Use CardLev on a stable, level surface with a clear, short landing area; keep the vents open; keep magnetic metal and loose magnets away; and never adjust the assembly while it is floating.</p>
+  </div>
+
+  <h2 id="fix">Troubleshooting</h2>
+  <dl class="fix">
+    <div><dt>It snaps to one side</dt><dd>Lift it away, then approach the center more slowly while keeping the cradle level.</dd></div>
+    <div><dt>It floats and then drops</dt><dd>Unplug it, clear every vent, verify the full load is below 200 g, and let the base cool before trying again.</dd></div>
+    <div><dt>The same side always hangs low</dt><dd>Level the base and make sure the cradle is centered. Do this before changing plugs.</dd></div>
+    <div><dt>The low side follows the card</dt><dd>The floating assembly is out of balance. Use the printed plugs to add weight on the high side.</dd></div>
+    <div><dt>The light is off</dt><dd>Use the kit's touch control and verify that the float's light faces the opening in the cradle.</dd></div>
+  </dl>
+
+  <footer>
+    <p><a href="index.html">Back to CardLev</a> · Questions: <a href="mailto:info@cardfinity.app">info@cardfinity.app</a></p>
+    <p>CardLev is not affiliated with or endorsed by PSA or Bambu Lab. Names are used only to describe compatibility.</p>
+    <p>© 2026 FINITY Labs</p>
+  </footer>
+</main>
+<template id="legacy-draft">
 
   <h1>Build guide</h1>
   <p class="lede">Print the parts, fit the Bambu Lab levitation kit, float the cradle, and trim it until your card spins level.</p>
@@ -365,7 +486,7 @@ footer p { margin: 0 0 8px; max-width: 62em; }
     <p>CardLev is not affiliated with or endorsed by PSA or Bambu Lab. Names are used only to describe compatibility.</p>
     <p>© 2026 FINITY Labs</p>
   </footer>
-</div>
+</template>
 <script>
 // A photo slot shows its brief until the file it names exists in images/build/.
 document.querySelectorAll('.shot img').forEach(function (img) {

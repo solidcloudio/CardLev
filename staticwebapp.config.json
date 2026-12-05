@@ -1,0 +1,17 @@
+{
+  "routes": [
+    {
+      "route": "/build-guide",
+      "rewrite": "/docs.html"
+    }
+  ],
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), geolocation=(), microphone=()"
+  },
+  "mimeTypes": {
+    ".mp4": "video/mp4"
+  }
+}
