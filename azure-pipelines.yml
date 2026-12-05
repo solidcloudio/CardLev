@@ -1,0 +1,67 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  siteArtifactDirectory: '$(Build.ArtifactStagingDirectory)/cardlev/site'
+  packageArtifactDirectory: '$(Build.ArtifactStagingDirectory)/cardlev'
+
+steps:
+  - checkout: self
+    clean: true
+
+  - task: UsePythonVersion@0
+    displayName: Use Python 3
+    inputs:
+      versionSpec: '3.x'
+
+  - script: python scripts/validate_static_site.py
+    displayName: Validate static site
+
+  - task: CopyFiles@2
+    displayName: Stage static site
+    inputs:
+      SourceFolder: '$(Build.SourcesDirectory)'
+      Contents: |
+        index.html
+        docs.html
+        staticwebapp.config.json
+        images/**
+      TargetFolder: '$(siteArtifactDirectory)'
+      CleanTargetFolder: true
+      OverWrite: true
+
+  - task: ArchiveFiles@2
+    displayName: Create deployable ZIP
+    inputs:
+      rootFolderOrFile: '$(siteArtifactDirectory)'
+      includeRootFolder: false
+      archiveType: zip
+      archiveFile: '$(packageArtifactDirectory)/cardlev-site.zip'
+      replaceExistingArchive: true
+
+  - bash: |
+      set -euo pipefail
+      cd '$(packageArtifactDirectory)'
+      sha256sum cardlev-site.zip > cardlev-site.zip.sha256
+      test -f site/index.html
+      test -f site/docs.html
+      test -f site/staticwebapp.config.json
+      test -f site/images/spin.mp4
+    displayName: Verify package
+
+  - task: PublishBuildArtifacts@1
+    displayName: Publish CardLev release artifact
+    inputs:
+      PathtoPublish: '$(packageArtifactDirectory)'
+      ArtifactName: drop
+      publishLocation: Container
