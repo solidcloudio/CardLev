@@ -13,6 +13,7 @@
   },
   "mimeTypes": {
     ".mp4": "video/mp4",
-    ".3mf": "model/3mf"
+    ".3mf": "model/3mf",
+    ".stl": "model/stl"
   }
 }

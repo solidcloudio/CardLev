@@ -59,6 +59,8 @@ steps:
       test -f site/staticwebapp.config.json
       test -f site/images/spin.mp4
       test -f site/models/CardLev-H2D-111726.3mf
+      test -f site/models/stl/tapered-float.stl
+      test -f site/models/stl/mag-base.stl
     displayName: Verify package
 
   - task: PublishBuildArtifacts@1
