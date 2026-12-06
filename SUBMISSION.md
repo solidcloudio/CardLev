@@ -70,17 +70,23 @@ Levitation requires continuous power. A power loss, impact or overload can make 
 
 ## After publishing
 
-1. Replace the MakerWorld profile link in `index.html` with the direct model URL.
-2. Confirm the model appears under the contest's entries.
-3. Add the direct model URL to the CardLev website and any social post.
+The listing is live and entered in contest 172:
+
+https://makerworld.com/en/models/3759978-cardlev-levitating-graded-card-psa-cgc-slabs
+
+Published 10:18 AM Arizona time on December 6, 2026. The profile is “0.2mm layer, 2 walls, 15% infill,” seven plates, about 19.2 hours, PLA and PETG. The license on the model is MakerWorld Exclusive.
+
+1. The homepage and build guide now use that model URL.
+2. Confirm the entry shows on the contest page.
+3. Use that URL in any social post.
 4. Optional spotlight post: share the inspiration, balancing system and prototype video in MakerWorld Community with `#MaglevDesign` and `#Contests`, plus the direct model link.
 
 ## Sales
 
-The site offers a printed kit for $49.95 and a direct file sale for $9.99. The MakerWorld listing stays free. The printed kit does not include the ZC008 or the rubber feet. Those links are the Bambu Lab store and Amazon ASIN B0DXH5D1FQ. Card checkout needs a Stripe Payment Link for the $49.95 kit; until that URL exists, the button emails info@cardfinity.app. CardLev is not uploaded to Thangs yet. The profile is https://thangs.com/designer/FinityLabs.
+The site offers a printed kit for $49.95. The files are free on the MakerWorld listing above, under the MakerWorld Exclusive license, so the homepage no longer sells the files for $9.99 or points them at Thangs. The printed kit does not include the ZC008 or the rubber feet. Those links are the Bambu Lab store and Amazon ASIN B0DXH5D1FQ. Card checkout needs a Stripe Payment Link for the $49.95 kit; until that URL exists, the button emails info@cardfinity.app.
 
 ## Remaining hard blockers
 
-- `models/CardLev-H2D-111726.3mf` and the nine STLs in `models/stl/` are in the repository. The 3MF still needs to be sliced, then uploaded to MakerWorld.
+- The MakerWorld profile is sliced and public. `models/CardLev-H2D-111726.3mf` in the repository is still the unsliced project.
 - A signed-in MakerWorld session must pass the site's human-verification screen.
 - `cardlev.com` currently resolves to GoDaddy infrastructure; deploying this repository requires access to the domain's hosting or DNS settings.
