@@ -72,7 +72,7 @@ Levitation requires continuous power. A power loss, impact or overload can make 
 
 The listing is live and entered in contest 172:
 
-https://makerworld.com/en/models/3759978-cardlev-levitating-graded-card-psa-cgc-slabs
+https://makerworld.com/en/models/3759978-cardlev-levitating-graded-card-psa-cgc-slabs#profileId-4327757
 
 Published 10:18 AM Arizona time on December 6, 2026. The profile is “0.2mm layer, 2 walls, 15% infill,” seven plates, about 19.2 hours, PLA and PETG. The license on the model is MakerWorld Exclusive.
 
