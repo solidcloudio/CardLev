@@ -75,6 +75,10 @@ Levitation requires continuous power. A power loss, impact or overload can make 
 3. Add the direct model URL to the CardLev website and any social post.
 4. Optional spotlight post: share the inspiration, balancing system and prototype video in MakerWorld Community with `#MaglevDesign` and `#Contests`, plus the direct model link.
 
+## Sales
+
+The site offers a printed kit for $49.95 and a direct file sale for $9.99. The MakerWorld listing stays free. The printed kit does not include the ZC008 or the rubber feet. Those links are the Bambu Lab store and Amazon ASIN B0DXH5D1FQ. Card checkout needs a Stripe Payment Link for the $49.95 kit; until that URL exists, the button emails info@cardfinity.app. CardLev is not uploaded to Thangs yet. The profile is https://thangs.com/designer/FinityLabs.
+
 ## Remaining hard blockers
 
 - `models/CardLev-H2D-111726.3mf` and the nine STLs in `models/stl/` are in the repository. The 3MF still needs to be sliced, then uploaded to MakerWorld.
